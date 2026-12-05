@@ -21,8 +21,8 @@ export default function App() {
         <div className="wrap">
           <Link to="/" className="logo">Renzo Felix<span>.</span></Link>
           <ul>
-            <li><Link to="/#especialidad">Especialidad</Link></li>
             <li><Link to="/#proyectos">Proyectos</Link></li>
+            <li><Link to="/#especialidad">Especialidad</Link></li>
             <li><Link to="/#certificaciones">Certificaciones</Link></li>
             <li><Link to="/#experiencia">Experiencia</Link></li>
           </ul>

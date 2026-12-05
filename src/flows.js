@@ -1,29 +1,5 @@
 // n: nodos activos · e: índices de aristas activas · t: texto corto · hs: zona de la captura real [x, y, w, h] en fracciones
 export const flows = {
-  reditorial: {
-    h: 640,
-    nodes: {
-      boe: { x: 300, y: 30, l: 'Normativa BOE', i: 'doc', c: 'gold' },
-      lec: { x: 300, y: 120, l: 'Lector', i: 'search' },
-      arq: { x: 300, y: 210, l: 'Arquitecto', i: 'layers' },
-      r1: { x: 160, y: 310, l: 'Redactor 1', i: 'edit' },
-      r2: { x: 300, y: 310, l: 'Redactor 2', i: 'edit' },
-      r3: { x: 440, y: 310, l: 'Redactor 3', i: 'edit' },
-      rev: { x: 300, y: 415, l: '¿Tiene fuente?', i: 'shield', c: 'green' },
-      ed: { x: 300, y: 510, l: 'Editor + MCP', i: 'edit', c: 'violet' },
-      lib: { x: 300, y: 600, l: 'Libro listo', i: 'book', c: 'gold' },
-    },
-    edges: [['boe', 'lec'], ['lec', 'arq'], ['arq', 'r1'], ['arq', 'r2'], ['arq', 'r3'], ['r1', 'rev', { c: 'green' }], ['r2', 'rev', { c: 'green' }], ['r3', 'rev', { c: 'green' }], ['rev', 'r3', { back: true, dash: true, c: 'red', off: 200 }], ['rev', 'ed', { c: 'violet' }], ['ed', 'lib', { c: 'gold' }]],
-    steps: [
-      { n: ['boe', 'lec'], e: [0], t: 'Lee la normativa oficial' },
-      { n: ['arq'], e: [1], t: 'Diseña el índice del libro' },
-      { n: ['r1', 'r2', 'r3'], e: [2, 3, 4], t: 'Escriben en paralelo' },
-      { n: ['rev'], e: [5, 6, 7], t: 'Verifica cada dato' },
-      { n: ['rev', 'r3'], e: [8], t: 'Sin fuente → se reescribe' },
-      { n: ['ed'], e: [9], t: 'La IA edita en vivo' },
-      { n: ['lib'], e: [10], t: '3 h → 15 min' },
-    ],
-  },
   kiro: {
     h: 560,
     nodes: {
@@ -148,26 +124,6 @@ export const flows = {
       { n: ['idx'], e: [3], t: 'Índice hecho desde cero' },
       { n: ['q', 'knn'], e: [4, 5], t: 'Busca los más parecidos' },
       { n: ['res'], e: [6], t: 'Comparado con una herramienta profesional' },
-    ],
-  },
-  flexipase: {
-    h: 560,
-    nodes: {
-      u: { x: 300, y: 30, l: 'Comprador', i: 'user', c: 'gold' },
-      mp: { x: 300, y: 130, l: 'Mercado Pago', i: 'money' },
-      wh: { x: 300, y: 230, l: '¿Pago único?', i: 'shield', c: 'green' },
-      g: { x: 150, y: 335, l: 'Gimnasio 70 %', i: 'money', c: 'violet' },
-      v: { x: 300, y: 335, l: 'Vendedor 20 %', i: 'money', c: 'violet' },
-      p: { x: 450, y: 335, l: 'Plataforma 10 %', i: 'money', c: 'violet' },
-      qr: { x: 300, y: 440, l: 'Pase QR', i: 'qr', c: 'gold' },
-    },
-    edges: [['u', 'mp', { c: 'gold' }], ['mp', 'wh', { c: 'green' }], ['wh', 'g', { c: 'violet' }], ['wh', 'v', { c: 'violet' }], ['wh', 'p', { c: 'violet' }], ['v', 'qr', { c: 'gold' }]],
-    steps: [
-      { n: ['u'], e: [], t: 'Compra días sueltos' },
-      { n: ['mp'], e: [0], t: 'Paga con Mercado Pago' },
-      { n: ['wh'], e: [1], t: 'Evita cobros duplicados' },
-      { n: ['g', 'v', 'p'], e: [2, 3, 4], t: 'Reparte el dinero solo' },
-      { n: ['qr'], e: [5], t: 'Entra con QR' },
     ],
   },
   kafka: {

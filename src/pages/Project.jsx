@@ -31,6 +31,13 @@ export default function Project() {
         </div>
       </div></header>
 
+      {p.gallery.length > 0 && (
+        <section style={{ paddingBottom: '2rem' }}><div className="wrap">
+          <div className="sec-head reveal"><h2>Capturas <em>reales</em></h2><p>Tomadas del proyecto funcionando. Haz clic para ampliar.</p></div>
+          <Gallery items={p.gallery} />
+        </div></section>
+      )}
+
       {flows[p.demo] && <ScrollStory key={p.id} id={p.id} flow={flows[p.demo]} shot={shots[p.demo]} title="Así funciona · baja para avanzar" />}
 
       <div className="demo-sec" id="demo"><div className="wrap">
@@ -42,13 +49,6 @@ export default function Project() {
       </div></div>
 
 
-
-      {p.gallery.length > 0 && (
-        <section style={{ paddingTop: 0 }}><div className="wrap">
-          <div className="sec-head reveal"><h2>Capturas <em>reales</em></h2><p>Tomadas del proyecto funcionando. Haz clic para ampliar.</p></div>
-          <Gallery items={p.gallery} />
-        </div></section>
-      )}
 
       <div className="wrap next">
         <Link to="/#proyectos" className="back" style={{ margin: 0 }}>← Todos</Link>

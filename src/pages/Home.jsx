@@ -23,12 +23,12 @@ const genCovers = {
   reditorial: ['agentes()', ['lector_normativa', 'arquitecto', 'redactor ×8', 'revisor ✓'], '#2F5BEA'],
   'react-agents': ['ReAct', ['Thought: buscar evidencia', 'Action: web_search()', 'Observation: 4 fuentes', 'Final: informe ✓'], '#7E9CFF'],
   buscador: ['k-NN', ['query → vec[512]', 'cos(q, x) = 0.93', 'texto · imagen · audio', 'top-5 en 3 ms'], '#C8A96A'],
-  flexipase: ['split()', ['gimnasio   70 %', 'vendedor   20 %', 'plataforma 10 %', 'pase → QR ✓'], '#1F9D74'],
+  flexipase: ['kafka', ['webhook #101 ×2', 'key = mp_payment_id', 'ON CONFLICT DO NOTHING', '1 cobro · 1 QR ✓'], '#1F9D74'],
   transferencias: ['kafka', ['cuentas → evento', 'topic: transfer.done', 'notificaciones ←', 'docker compose up'], '#E0A526'],
 }
 
 function Cover({ p }) {
-  if (p.cover) return <img src={p.cover} alt={p.title} loading="lazy" />
+  if (p.cover) return <img src={p.cover} alt={p.title} loading="lazy" style={{ objectPosition: p.coverPos || 'center' }} />
   const [big, lines, color] = genCovers[p.id]
   return (
     <div style={{ position: 'absolute', inset: 0, padding: '3.8rem 2rem 1.6rem', background: `radial-gradient(circle at 80% 20%, ${color}33, transparent 55%), #0E2240`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
@@ -50,7 +50,8 @@ export default function Home() {
     <>
       <header className="hero">
         <div className="hero-glow" />
-        <div className="wrap">
+        <div className="wrap hero-grid">
+          <div>
           <p className="eyebrow reveal">IA generativa · Machine Learning · NLP</p>
           <h1 className="reveal">Construyo <em>IA que llega a producción.</em></h1>
           <p className="lead reveal">
@@ -66,33 +67,27 @@ export default function Home() {
             <div className="award"><b>2.º</b><span>KiroIAthon<br />de AWS 2026</span></div>
             <div className="award"><b>NVIDIA</b><span>Transformer-Based<br />NLP Applications</span></div>
           </div>
+          </div>
+          <figure className="hero-photo reveal">
+            <img src="/img/renzo-poster.jpg" alt="Renzo Felix Aponte presentando su tesis de visión 3D" />
+            <figcaption>Presentando mi tesis · UTEC</figcaption>
+          </figure>
         </div>
       </header>
 
-      <div className="stats"><div className="wrap grid">
-        <div className="stat reveal"><b><CountUp to={2000} /><i>+</i></b><span>libros generados con mi sistema de agentes</span></div>
-        <div className="stat reveal"><b><CountUp to={12} /><i>×</i></b><span>más rápido: de 3 horas a 15 minutos por libro</span></div>
-        <div className="stat reveal"><b><CountUp to={52706} /></b><span>cuerdas de quipu comparadas para ganar el 1.er puesto</span></div>
-        <div className="stat reveal"><b>+<CountUp to={12} /><i>,5 pts</i></b><span>de mIoU en mi tesis de visión 3D al reentrenar HyperNCD</span></div>
-      </div></div>
 
-      <section id="especialidad"><div className="wrap">
-        <div className="sec-head reveal">
-          <h2>En qué soy <em>fuerte</em></h2>
-          <p>Combino investigación en modelos con ingeniería sólida: arquitectura hexagonal, pruebas y despliegue en la nube.</p>
-        </div>
-        <div className="exp">
-          {[
-            ['✦', 'IA generativa y agentes', 'Sistemas multi-agente que investigan, redactan y se auto-revisan. Servidores MCP para que la IA opere editores y apps reales.', ['LangGraph', 'MCP', 'RAG', 'Anthropic', 'OpenAI', 'Mistral']],
-            ['¶', 'NLP', 'Fine-tuning de transformers, clasificación de texto, búsqueda semántica y estudios de eficiencia para bajar costos.', ['Hugging Face', 'BERT', 'LoRA / QLoRA', 'pgvector', 'ChromaDB']],
-            ['∑', 'Machine Learning', 'Deep learning con PyTorch, visión 3D en nubes de puntos, búsqueda multimodal y despliegue en AWS y Azure.', ['PyTorch', 'Point Clouds', 'Self-supervised', 'AWS', 'Azure']],
-          ].map(([ic, h, p, t]) => (
-            <div className="card reveal" key={h}>
-              <div className="ic">{ic}</div><h3>{h}</h3><p>{p}</p>
-              <div className="tags">{t.map((x) => <span key={x}>{x}</span>)}</div>
+      <section id="premios" style={{ paddingBottom: '2rem' }}><div className="wrap">
+        <Link to="/proyecto/quipu" className="reveal" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '1rem', marginBottom: '2rem', textDecoration: 'none', color: 'inherit' }}>
+          <img src="/img/quipu/premio.jpg" alt="Recibiendo el 1.er puesto del Hackatón Global del Quipu 2026" style={{ width: '100%', height: 420, objectFit: 'cover', objectPosition: 'center 65%', borderRadius: 16 }} />
+          <div style={{ display: 'grid', gap: '1rem', gridTemplateRows: 'auto 1fr' }}>
+            <img src="/img/quipu/equipo.jpg" alt="Equipo Coinage celebrando" style={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 16 }} />
+            <div style={{ background: 'var(--navy)', color: 'var(--cream)', borderRadius: 16, padding: '1.6rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div style={{ fontFamily: 'Fraunces', fontSize: '3rem', color: 'var(--gold)', lineHeight: 1 }}>1.er puesto</div>
+              <div style={{ fontSize: '1.1rem', margin: '.4rem 0' }}>Hackatón Global del Quipu 2026</div>
+              <div style={{ color: 'var(--mute-d)', fontSize: '.9rem' }}>Equipo Coinage · comparamos 52.706 cuerdas para descifrar quipus · ver proyecto →</div>
             </div>
-          ))}
-        </div>
+          </div>
+        </Link>
       </div></section>
 
       <section id="proyectos" className="dark"><div className="wrap">
@@ -118,6 +113,25 @@ export default function Home() {
         </div>
       </div></section>
 
+      <section id="especialidad"><div className="wrap">
+        <div className="sec-head reveal">
+          <h2>En qué soy <em>fuerte</em></h2>
+          <p>Combino investigación en modelos con ingeniería sólida: arquitectura hexagonal, pruebas y despliegue en la nube.</p>
+        </div>
+        <div className="exp">
+          {[
+            ['✦', 'IA generativa y agentes', 'Sistemas multi-agente que investigan, redactan y se auto-revisan. Servidores MCP para que la IA opere editores y apps reales.', ['LangGraph', 'MCP', 'RAG', 'Anthropic', 'OpenAI', 'Mistral']],
+            ['¶', 'NLP', 'Fine-tuning de transformers, clasificación de texto, búsqueda semántica y estudios de eficiencia para bajar costos.', ['Hugging Face', 'BERT', 'LoRA / QLoRA', 'pgvector', 'ChromaDB']],
+            ['∑', 'Machine Learning', 'Deep learning con PyTorch, visión 3D en nubes de puntos, búsqueda multimodal y despliegue en AWS y Azure.', ['PyTorch', 'Point Clouds', 'Self-supervised', 'AWS', 'Azure']],
+          ].map(([ic, h, p, t]) => (
+            <div className="card reveal" key={h}>
+              <div className="ic">{ic}</div><h3>{h}</h3><p>{p}</p>
+              <div className="tags">{t.map((x) => <span key={x}>{x}</span>)}</div>
+            </div>
+          ))}
+        </div>
+      </div></section>
+
       <section id="certificaciones"><div className="wrap">
         <div className="sec-head reveal">
           <h2>Certificaciones y <em>premios</em></h2>
@@ -126,7 +140,9 @@ export default function Home() {
         <div className="certs">
           {certs.map((c) => (
             <div className="cert reveal" key={c.name}>
-              <div className="seal" style={{ background: c.bg, color: c.fg }}>{c.seal}</div>
+              {c.img
+                ? <a href={c.img} target="_blank" rel="noopener" style={{ display: 'block', margin: '-.6rem -.6rem 1.2rem', borderRadius: 10, overflow: 'hidden', height: 170, background: '#f3f1ec' }}><img src={c.img} alt={c.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%' }} /></a>
+                : <div className="seal" style={{ background: c.bg, color: c.fg }}>{c.seal}</div>}
               <div className="org">{c.org}</div>
               <h4>{c.name}</h4>
               <div className="yr">{c.yr}</div>
@@ -134,6 +150,13 @@ export default function Home() {
           ))}
         </div>
       </div></section>
+
+      <div className="stats" translate="no"><div className="wrap grid">
+        <div className="stat reveal"><b><CountUp to={2000} /><i>+</i></b><span>libros generados con mi sistema de agentes</span></div>
+        <div className="stat reveal"><b><CountUp to={12} /><i>×</i></b><span>más rápido: de 3 horas a 15 minutos por libro</span></div>
+        <div className="stat reveal"><b><CountUp to={52706} /></b><span>cuerdas de quipu comparadas para ganar el 1.er puesto</span></div>
+        <div className="stat reveal"><b>+<CountUp to={12} /><i>,5 pts</i></b><span>de mIoU en mi tesis de visión 3D al reentrenar HyperNCD</span></div>
+      </div></div>
 
       <section id="experiencia" style={{ paddingTop: '1rem' }}><div className="wrap">
         <div className="sec-head reveal"><h2>Experiencia</h2><span style={{ fontFamily: 'Fraunces', color: 'var(--gold)' }}>~2 años</span></div>

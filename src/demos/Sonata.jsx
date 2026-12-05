@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 const CLASSES = [['arco', '#D62728'], ['columna', '#1F77B4'], ['cúpula', '#FF7F0E'], ['pared', '#2CA02C'], ['techo', '#9467BD'], ['sin clase', '#555']]
-const MODELS = { real: ['Etiqueta real', 0, 100], base: ['Baseline', 0.55, 32.1], m2: ['M2 · HyperNCD', 0.38, 49.0], ours: ['Nuestro (M3)', 0.22, 52.5] }
+const MODELS = { real: ['Etiqueta real', 0, 100], m2: ['M2 · HyperNCD', 0.4, 49.0], m3: ['M3 · Sonata', 0.3, 52.5], m4b: ['M4 base', 0.28, 52.9], ours: ['M4 híbrido', 0.34, 50.6] }
 
 function makeChapel() {
   const pts = []
@@ -15,10 +15,10 @@ function makeChapel() {
   return pts
 }
 
-function Cloud() {
+export function Cloud() {
   const ref = useRef()
   const pts = useMemo(makeChapel, [])
-  const [model, setModel] = useState('ours')
+  const [model, setModel] = useState('m3')
   const rot = useRef({ y: .7, x: .35, drag: null, auto: true })
   const labels = useMemo(() => {
     const err = MODELS[model][1]
@@ -82,13 +82,13 @@ function Cloud() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '.4rem', fontSize: '.85rem' }}>
           {CLASSES.map(([n, c]) => <span key={n} style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}><i style={{ width: 10, height: 10, borderRadius: '50%', background: c }} />{n}</span>)}
         </div>
-        <p className="small" style={{ marginTop: '1.2rem' }}>Réplica simplificada de una capilla. Los resultados mIoU son los reales de la tesis sobre la Catedral de Lima.</p>
+        <p className="small" style={{ marginTop: '1.2rem' }}>Réplica simplificada. Los mIoU son los de la capilla en el póster.</p>
       </div>
     </div>
   )
 }
 
-function Compare() {
+export function Compare() {
   const [x, setX] = useState(50)
   const half = (side) => ({ backgroundImage: 'url(/img/pfc-cualitativa.png)', backgroundSize: '200% auto', backgroundPosition: side === 'l' ? '0% 50%' : '100% 50%', backgroundRepeat: 'no-repeat', position: 'absolute', inset: 0 })
   return (

@@ -239,3 +239,6 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   .story-cap{min-height:auto;font-size:1.5rem}
   .story-shot{display:none}
 }
+.tex{display:grid;gap:.2rem;padding:.6rem .8rem;border-radius:10px;background:rgba(245,241,232,.04);overflow-x:auto}
+.tex .katex-display{margin:.35rem 0}
+.tex .katex{font-size:1.02em;color:#E9EEF8}

@@ -73,7 +73,7 @@ export default function Home() {
         <div className="stat reveal"><b><CountUp to={2000} /><i>+</i></b><span>libros generados con mi sistema de agentes</span></div>
         <div className="stat reveal"><b><CountUp to={12} /><i>×</i></b><span>más rápido: de 3 horas a 15 minutos por libro</span></div>
         <div className="stat reveal"><b><CountUp to={52706} /></b><span>cuerdas de quipu comparadas para ganar el 1.er puesto</span></div>
-        <div className="stat reveal"><b>+<CountUp to={20} /><i> pts</i></b><span>de mIoU en mi tesis de nubes de puntos 3D</span></div>
+        <div className="stat reveal"><b>+<CountUp to={12} /><i>,5 pts</i></b><span>de mIoU en mi tesis de visión 3D al reentrenar HyperNCD</span></div>
       </div></div>
 
       <section id="especialidad"><div className="wrap">

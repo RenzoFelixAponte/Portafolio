@@ -4,6 +4,7 @@ import { useReveal, Gallery } from '../components.jsx'
 import demos from '../demos/index.js'
 import { ScrollStory } from '../Flow.jsx'
 import { flows, shots } from '../flows.js'
+import PatrimonioStory from '../demos/PatrimonioStory.jsx'
 
 export default function Project() {
   const { id } = useParams()
@@ -12,7 +13,7 @@ export default function Project() {
   useReveal()
   if (!p) return <div className="wrap phero"><Link to="/" className="back">← Volver</Link><h1>Proyecto no encontrado</h1></div>
   const next = projects[(idx + 1) % projects.length]
-  const Demo = demos[p.demo]
+  const Demo = p.hideDemo ? null : demos[p.demo]
 
   return (
     <>
@@ -23,7 +24,7 @@ export default function Project() {
         <p className="lead reveal">{p.summary}</p>
         <div className="row reveal">
           {p.links?.map(([l, u], k) => <a key={u} href={u} target="_blank" rel="noopener" className={'btn ' + (k ? 'btn-ghost' : 'btn-primary')}>{l} ↗</a>)}
-          <a href="#demo" className={'btn ' + (p.links ? 'btn-ghost' : 'btn-primary')}>Probar la demo ↓</a>
+          {Demo && <a href="#demo" className={'btn ' + (p.links ? 'btn-ghost' : 'btn-primary')}>Probar la demo ↓</a>}
         </div>
         <div className="tags reveal" style={{ marginTop: '2rem' }}>{p.stack.map((s) => <span key={s} style={{ fontSize: '.85rem', padding: '.45rem 1rem' }}>{s}</span>)}</div>
         <div className="kpis reveal">
@@ -38,15 +39,17 @@ export default function Project() {
         </div></section>
       )}
 
+      {p.id === 'sonata' && <PatrimonioStory />}
+
       {flows[p.demo] && <ScrollStory key={p.id} id={p.id} flow={flows[p.demo]} shot={shots[p.demo]} title="Así funciona · baja para avanzar" />}
 
-      <div className="demo-sec" id="demo"><div className="wrap">
+      {Demo && <div className="demo-sec" id="demo"><div className="wrap">
         <div className="head reveal">
           <div><div className="live-dot">Demo interactiva</div><h2>Pruébalo tú mismo</h2></div>
           <p className="hint">Réplica funcional de las partes más importantes del proyecto, hecha en React para que veas cómo funciona por dentro.</p>
         </div>
-        {Demo && <Demo />}
-      </div></div>
+        <Demo />
+      </div></div>}
 
 
 

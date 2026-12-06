@@ -94,6 +94,7 @@ export const projects = [
     stack: ['PyTorch', 'Nubes de puntos', 'Visión 3D', 'HPC'],
     cover: '/img/pfc-cualitativa.png',
     demo: 'sonata',
+    hideDemo: true,
     gallery: [],
   },
   {

@@ -32,7 +32,7 @@ function Seeds() {
 }
 
 const CLS = ['Pared', 'Techo', 'Cúpula', 'Arco', 'Columna']
-const THR = { 'Nuestro modelo · config. 1': [71.9, 68.0, 51.7, 42.5, 28.4], 'Nuestro modelo · config. 2': [61.0, 44.5, 30.6, 19.0, 13.3] }
+const THR = { 'Nuestro modelo': [71.9, 68.0, 51.7, 42.5, 28.4], 'Línea base': [61.0, 44.5, 30.6, 19.0, 13.3] }
 const PROBE = { 'Techo alcanzable': [91.2, 89.0, 89.5, 70.8, 66.4], 'Nuestro modelo hoy': [74.2, 65.1, 43.0, 42.3, 28.6] }
 function ClassBars({ data, title, line, note }) {
   const keys = Object.keys(data)

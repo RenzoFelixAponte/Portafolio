@@ -58,7 +58,7 @@ export default function Home() {
           </p>
           <div className="row reveal">
             <a href="#proyectos" className="btn btn-primary">Explorar proyectos →</a>
-            <a href="/CV_Renzo_Felix_Aponte.pdf" className="btn btn-ghost" download>Descargar CV</a>
+            <a href="https://linkedin.com/in/renzo-josimar-felix-aponte-85b858352" target="_blank" rel="noopener" className="btn btn-ghost">Ir a mi LinkedIn ↗</a>
           </div>
           <div className="awards reveal">
             <div className="award"><b>1.º</b><span>Hackatón Global<br />del Quipu 2026</span></div>
@@ -202,7 +202,6 @@ export default function Home() {
         <div className="socials reveal">
           <a href="https://github.com/RenzoFelixAponte" target="_blank" rel="noopener">GitHub</a>
           <a href="https://linkedin.com/in/renzo-josimar-felix-aponte-85b858352" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="/CV_Renzo_Felix_Aponte.pdf" download>CV (PDF)</a>
         </div>
       </div></section>
     </>

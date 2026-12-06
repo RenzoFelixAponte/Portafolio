@@ -1,4 +1,3 @@
-import Reditorial from './Reditorial.jsx'
 import Kiro from './Kiro.jsx'
 import Quipu from './Quipu.jsx'
 import Compras from './Compras.jsx'
@@ -9,4 +8,4 @@ import Vector from './Vector.jsx'
 import Flexipase from './Flexipase.jsx'
 import Kafka from './Kafka.jsx'
 
-export default { reditorial: Reditorial, kiro: Kiro, quipu: Quipu, compras: Compras, sonata: Sonata, bert: Bert, react: ReactAgents, vector: Vector, flexipase: Flexipase, kafka: Kafka }
+export default { kiro: Kiro, quipu: Quipu, compras: Compras, sonata: Sonata, bert: Bert, react: ReactAgents, vector: Vector, flexipase: Flexipase, kafka: Kafka }

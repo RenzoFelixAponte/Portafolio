@@ -1,36 +1,4 @@
-const ALL = [
-  {
-    id: 'reditorial',
-    hidden: true,
-    title: 'Fábrica de libros con IA multi-agente',
-    short: 'Fábrica de libros con IA',
-    kind: 'IA generativa · Producción',
-    cat: 'ia',
-    badge: 'En producción · Reditorial, Madrid',
-    year: '2025 – 2026',
-    summary: 'Un sistema de agentes que lee la normativa oficial y escribe libros de formación profesional completos, con un revisor de IA que evita que se inventen datos.',
-    kpis: [['2.000+', 'libros generados'], ['15 min', 'por libro (antes 3 h)'], ['200 → 10', 'revisores humanos'], ['27', 'acciones MCP en el editor']],
-    how: [
-      ['Lector de normativa', 'extrae el temario oficial del BOE y lo vuelve estructura.'],
-      ['Arquitecto', 'diseña módulos, unidades, objetivos y criterios de evaluación.'],
-      ['Redactores en paralelo', 'escriben contenido, ejemplos, actividades e interactivos.'],
-      ['Revisor anti-alucinaciones', 'compara cada afirmación con la fuente y bloquea lo inventado.'],
-      ['Editor con MCP', 'la IA edita el libro en vivo mientras la persona ve los cambios.'],
-    ],
-    stack: ['Multi-agente', 'MCP', 'RAG', 'LangGraph', 'Python', 'AWS', 'Azure', 'LoRA'],
-    cover: '/img/reditorial/login.jpg',
-    coverPos: 'right top',
-    demo: 'reditorial',
-    gallery: [
-      { src: '/img/reditorial/web.jpg', caption: 'Web pública: crea formaciones y mantenlas vigentes', frame: 'reditorial.es' },
-      { src: '/img/reditorial/login.jpg', caption: 'Acceso: el catálogo con lo que necesita atención', frame: 'app.reditorial.es/login' },
-      { src: '/img/reditorial/catalogo.jpg', caption: 'Catálogo vigilado: obsoleto, sin verificar y vigente', frame: 'app.reditorial.es/catalogo' },
-      { src: '/img/reditorial/ficha.jpg', caption: 'Ficha de un curso con la actualización por aplicar', frame: 'app.reditorial.es/curso' },
-      { src: '/img/reditorial/aula3d.jpg', caption: 'Interactivo generado: recorre el aula en 3D', frame: 'Módulo 1786 · subtema 1.1' },
-      { src: '/img/reditorial/canal.jpg', caption: 'Interactivo generado: árbol de decisión', frame: 'Módulo 1786 · subtema 1.1' },
-      { src: '/img/reditorial/auditoria.jpg', caption: 'Auditoría gratuita de vigencia del catálogo', frame: 'reditorial.es' },
-    ],
-  },
+export const projects = [
   {
     id: 'quipu',
     title: '¿Qué quipus conservan la forma del registro de Huánuco?',
@@ -236,8 +204,6 @@ const ALL = [
   }
 ]
 
-// Reditorial oculto hasta tener el visto bueno (quitar 'hidden' para mostrarlo)
-export const projects = ALL.filter((p) => !p.hidden)
 
 export const certs = [
   { org: 'NVIDIA Deep Learning Institute', name: 'Building Transformer-Based NLP Applications', yr: '2024', seal: 'NV', bg: '#76B900', fg: '#fff', img: '/img/certs/nvidia-nlp.jpg' },

@@ -20,7 +20,6 @@ function Typer() {
 }
 
 const genCovers = {
-  reditorial: ['agentes()', ['lector_normativa', 'arquitecto', 'redactor ×8', 'revisor ✓'], '#2F5BEA'],
   'react-agents': ['ReAct', ['Thought: buscar evidencia', 'Action: web_search()', 'Observation: 4 fuentes', 'Final: informe ✓'], '#7E9CFF'],
   buscador: ['k-NN', ['query → vec[512]', 'cos(q, x) = 0.93', 'texto · imagen · audio', 'top-5 en 3 ms'], '#C8A96A'],
   flexipase: ['kafka', ['webhook #101 ×2', 'key = mp_payment_id', 'ON CONFLICT DO NOTHING', '1 cobro · 1 QR ✓'], '#1F9D74'],
@@ -119,7 +118,7 @@ export default function Home() {
         </div>
         <div className="exp">
           {[
-            ['✦', 'IA generativa y agentes', 'Sistemas multi-agente que investigan, redactan y se auto-revisan. Servidores MCP para que la IA opere editores y apps reales.', ['LangGraph', 'MCP', 'RAG', 'Anthropic', 'OpenAI', 'Mistral']],
+            ['✦', 'IA generativa y agentes', 'Sistemas multi-agente que investigan, redactan y se auto-revisan.', ['LangGraph', 'MCP', 'RAG', 'Anthropic', 'OpenAI', 'Mistral']],
             ['¶', 'NLP', 'Fine-tuning de transformers, clasificación de texto, búsqueda semántica y estudios de eficiencia para bajar costos.', ['Hugging Face', 'BERT', 'LoRA / QLoRA', 'pgvector', 'ChromaDB']],
             ['∑', 'Machine Learning', 'Deep learning con PyTorch, visión 3D en nubes de puntos, búsqueda multimodal y despliegue en AWS y Azure.', ['PyTorch', 'Point Clouds', 'Self-supervised', 'AWS', 'Azure']],
           ].map(([ic, h, p, t]) => (

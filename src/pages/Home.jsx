@@ -55,8 +55,7 @@ export default function Home() {
           <p className="eyebrow reveal">IA generativa · Machine Learning · NLP</p>
           <h1 className="reveal">Construyo <em>IA que llega a producción.</em></h1>
           <p className="lead reveal">
-            Soy <strong>Renzo Felix Aponte</strong>, desarrollador de IA y backend en Lima. Diseño <Typer /><br />
-            Mi último sistema de agentes ya escribió <strong>más de 2.000 libros</strong>.
+            Soy <strong>Renzo Felix Aponte</strong>, desarrollador de IA y backend en Lima. Diseño <Typer />
           </p>
           <div className="row reveal">
             <a href="#proyectos" className="btn btn-primary">Explorar proyectos →</a>
@@ -152,8 +151,6 @@ export default function Home() {
       </div></section>
 
       <div className="stats" translate="no"><div className="wrap grid">
-        <div className="stat reveal"><b><CountUp to={2000} /><i>+</i></b><span>libros generados con mi sistema de agentes</span></div>
-        <div className="stat reveal"><b><CountUp to={12} /><i>×</i></b><span>más rápido: de 3 horas a 15 minutos por libro</span></div>
         <div className="stat reveal"><b><CountUp to={52706} /></b><span>cuerdas de quipu comparadas para ganar el 1.er puesto</span></div>
         <div className="stat reveal"><b>+<CountUp to={12} /><i>,5 pts</i></b><span>de mIoU en mi investigación de visión 3D</span></div>
       </div></div>
@@ -161,19 +158,6 @@ export default function Home() {
       <section id="experiencia" style={{ paddingTop: '1rem' }}><div className="wrap">
         <div className="sec-head reveal"><h2>Experiencia</h2><span style={{ fontFamily: 'Fraunces', color: 'var(--gold)' }}>~2 años</span></div>
         <div className="timeline">
-          <div className="job reveal">
-            <div className="when">Sep. 2025 – Sep. 2026<br />Madrid · remoto</div>
-            <div>
-              <h3>Desarrollador de IA</h3>
-              <div className="co">Reditorial · Editorial de formación profesional</div>
-              <ul>
-                <li>Sistema multi-agente que generó más de 2.000 libros (de 3 h a 15 min cada uno).</li>
-                <li>Revisor automático de IA: la revisión manual pasó de ~200 personas a 10 expertos.</li>
-                <li>Editor tipo Notion con 27 acciones para que la IA edite en vivo.</li>
-                <li>Modelos más livianos y baratos, desplegados en AWS y Azure.</li>
-              </ul>
-            </div>
-          </div>
           <div className="job reveal">
             <div className="when">Ene. 2025 – Oct. 2025<br />Lima · híbrido</div>
             <div>

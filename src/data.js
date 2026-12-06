@@ -1,6 +1,7 @@
-export const projects = [
+const ALL = [
   {
     id: 'reditorial',
+    hidden: true,
     title: 'Fábrica de libros con IA multi-agente',
     short: 'Fábrica de libros con IA',
     kind: 'IA generativa · Producción',
@@ -234,6 +235,9 @@ export const projects = [
     gallery: [],
   }
 ]
+
+// Reditorial oculto hasta tener el visto bueno (quitar 'hidden' para mostrarlo)
+export const projects = ALL.filter((p) => !p.hidden)
 
 export const certs = [
   { org: 'NVIDIA Deep Learning Institute', name: 'Building Transformer-Based NLP Applications', yr: '2024', seal: 'NV', bg: '#76B900', fg: '#fff', img: '/img/certs/nvidia-nlp.jpg' },

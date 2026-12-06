@@ -1,6 +1,8 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "portafolio", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5188", "--strictPort"], "port": 5188 }
+    { "name": "portafolio", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5188", "--strictPort"], "port": 5188 },
+    { "name": "quipu-api", "runtimeExecutable": "python", "runtimeArgs": ["-B", "-X", "utf8", "C:/Users/User/Desktop/2026/proyectos/hackaton-quipu-2026-huanuco/visualization/serve_3d.py", "--port", "8766"], "port": 8766 },
+    { "name": "quipu-viewer", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/User/Desktop/2026/proyectos/hackaton-quipu-2026-huanuco/visualization/react-viewer", "run", "dev", "--", "--host", "127.0.0.1", "--strictPort"], "port": 5173 }
   ]
 }

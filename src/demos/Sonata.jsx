@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 const CLASSES = [['arco', '#D62728'], ['columna', '#1F77B4'], ['cúpula', '#FF7F0E'], ['pared', '#2CA02C'], ['techo', '#9467BD'], ['sin clase', '#555']]
-const MODELS = { real: ['Etiqueta real', 0, 100], m2: ['M2 · HyperNCD', 0.4, 49.0], m3: ['M3 · Sonata', 0.3, 52.5], m4b: ['M4 base', 0.28, 52.9], ours: ['M4 híbrido', 0.34, 50.6] }
+const MODELS = { real: ['Etiqueta real', 0, 100], m2: ['Línea base A', 0.4, 49.0], m3: ['Línea base B', 0.3, 52.5], m4b: ['Nuestro modelo v1', 0.28, 52.9], ours: ['Nuestro modelo final', 0.34, 50.6] }
 
 function makeChapel() {
   const pts = []
@@ -82,7 +82,7 @@ export function Cloud() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '.4rem', fontSize: '.85rem' }}>
           {CLASSES.map(([n, c]) => <span key={n} style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}><i style={{ width: 10, height: 10, borderRadius: '50%', background: c }} />{n}</span>)}
         </div>
-        <p className="small" style={{ marginTop: '1.2rem' }}>Réplica simplificada. Los mIoU son los de la capilla en el póster.</p>
+        <p className="small" style={{ marginTop: '1.2rem' }}>Réplica simplificada. Los mIoU son los de la capilla en la investigación.</p>
       </div>
     </div>
   )
@@ -100,38 +100,5 @@ export function Compare() {
       </div>
       <input type="range" min="0" max="100" value={x} onChange={(e) => setX(+e.target.value)} aria-label="Comparar baseline y nuestro modelo" style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'ew-resize', height: '100%' }} />
     </div>
-  )
-}
-
-const STEPS = [
-  ['M1', 'Preprocesamiento', '/img/pfc-m1b.png', 'Limpieza de ruido (SOR), voxelizado a 5 cm y cálculo de normales sobre la nube cruda.'],
-  ['M2', 'HyperNCD', '/img/pfc-modulos.png', 'Descriptores semánticos de 96 dimensiones; descubre clases nuevas sin etiquetas.'],
-  ['M3', 'Sonata', '/img/pfc-cualitativa.png', 'Encoder auto-supervisado de 1.088 dimensiones que mejora la cúpula y los techos.'],
-  ['M4', 'Hipergrafo', '/img/pfc-m4.png', 'Regiones conectadas por hiperaristas y asignación óptima con Sinkhorn.'],
-]
-function Modules() {
-  const [i, setI] = useState(0)
-  return (
-    <div className="grid-3-1">
-      <div className="panel light" style={{ display: 'grid', placeItems: 'center', minHeight: 360 }}><img key={i} src={STEPS[i][2]} alt={STEPS[i][1]} style={{ maxHeight: 420, animation: 'fade .5s' }} /></div>
-      <div className="panel">
-        {STEPS.map(([m, n, , d], k) => (
-          <button key={m} onClick={() => setI(k)} style={{ display: 'block', textAlign: 'left', width: '100%', padding: '1rem', borderRadius: 10, marginBottom: '.4rem', background: i === k ? 'rgba(47,91,234,.18)' : 'transparent', border: '1px solid ' + (i === k ? 'var(--blue-soft)' : 'rgba(245,241,232,.08)') }}>
-            <span className="mono gold">{m}</span> <b style={{ fontWeight: 500 }}>{n}</b>
-            {i === k && <div className="small" style={{ marginTop: '.3rem' }}>{d}</div>}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export default function Sonata() {
-  return (
-    <>
-      <div className="demo-block"><h3>1. Explora la nube de puntos en 3D</h3><p>Gira la capilla y cambia de modelo para ver cómo mejora la segmentación de cada parte.</p><Cloud /></div>
-      <div className="demo-block"><h3>2. Antes y después en la Catedral de Lima</h3><p>Desliza para comparar el baseline (mIoU 32,1 %) con mi modelo (mIoU 52,5 %). Verde: correcto · rojo: error.</p><Compare /></div>
-      <div className="demo-block" style={{ marginBottom: 0 }}><h3>3. Los cuatro módulos</h3><p>Resultados reales de cada etapa de la tesis.</p><Modules /></div>
-    </>
   )
 }

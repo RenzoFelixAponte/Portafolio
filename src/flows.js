@@ -45,27 +45,6 @@ export const flows = {
       { n: ['cnd'], e: [6], t: 'KH0127 lidera · 1.er puesto', hs: [.02, .86, .96, .1] },
     ],
   },
-  compras: {
-    h: 560,
-    nodes: {
-      cli: { x: 300, y: 30, l: '«lisuadora oster»', i: 'chat', c: 'gold' },
-      nor: { x: 300, y: 120, l: 'Texto · voz · foto', i: 'edit' },
-      emb: { x: 300, y: 210, l: 'MiniLM · CLIP', i: 'brain', c: 'violet' },
-      pg: { x: 300, y: 300, l: 'Texto + trigramas + pgvector', i: 'db' },
-      t1: { x: 150, y: 400, l: 'Doña Pepa', i: 'tag', c: 'green' },
-      t2: { x: 300, y: 400, l: 'Sabor Express', i: 'tag', c: 'green' },
-      t3: { x: 450, y: 400, l: 'Ferretería Lima', i: 'tag', c: 'green' },
-      res: { x: 300, y: 510, l: 'RRF · Yape', i: 'money', c: 'gold' },
-    },
-    edges: [['cli', 'nor'], ['nor', 'emb', { c: 'violet' }], ['emb', 'pg'], ['pg', 't1', { c: 'green' }], ['pg', 't2', { c: 'green' }], ['pg', 't3', { c: 'green' }], ['t1', 'res', { c: 'gold' }], ['t2', 'res', { c: 'gold' }], ['t3', 'res', { c: 'gold' }]],
-    steps: [
-      { n: ['cli'], e: [], t: 'El cliente escribe mal, dicta o manda foto' },
-      { n: ['nor'], e: [0], t: 'Se convierte en consulta' },
-      { n: ['emb', 'pg'], e: [1, 2], t: 'Tres buscadores en ~10 ms' },
-      { n: ['t1', 't2', 't3'], e: [3, 4, 5], t: 'Revisa las tiendas del barrio' },
-      { n: ['res'], e: [6, 7, 8], t: 'Fusiona con RRF y paga con Yape' },
-    ],
-  },
   bert: {
     h: 520,
     nodes: {
@@ -146,4 +125,4 @@ export const flows = {
   },
 }
 
-export const shots = { kiro: '/img/kiro-inicio.png', quipu: '/img/quipu-3d.jpg', compras: '/img/compras/busqueda.jpg' }
+export const shots = { kiro: '/img/kiro-inicio.png', quipu: '/img/quipu-3d.jpg' }

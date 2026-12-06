@@ -5,6 +5,7 @@ import demos from '../demos/index.js'
 import { ScrollStory } from '../Flow.jsx'
 import { flows, shots } from '../flows.js'
 import PatrimonioStory from '../demos/PatrimonioStory.jsx'
+import QuipuShowcase from '../demos/Quipu3D.jsx'
 
 export default function Project() {
   const { id } = useParams()
@@ -32,7 +33,9 @@ export default function Project() {
         </div>
       </div></header>
 
-      {p.gallery.length > 0 && (
+      {p.id === 'quipu' && <QuipuShowcase />}
+
+      {p.gallery.length > 0 && p.id !== 'quipu' && (
         <section style={{ paddingBottom: '2rem' }}><div className="wrap">
           <div className="sec-head reveal"><h2>Capturas <em>reales</em></h2><p>Tomadas del proyecto funcionando. Haz clic para ampliar.</p></div>
           <Gallery items={p.gallery} />
@@ -45,13 +48,20 @@ export default function Project() {
 
       {Demo && <div className="demo-sec" id="demo"><div className="wrap">
         <div className="head reveal">
-          <div><div className="live-dot">Demo interactiva</div><h2>Pruébalo tú mismo</h2></div>
+          <div><div className="live-dot">Demo interactiva</div><h2>{p.id === 'quipu' ? 'La investigación detrás' : 'Pruébalo tú mismo'}</h2></div>
           <p className="hint">Réplica funcional de las partes más importantes del proyecto, hecha en React para que veas cómo funciona por dentro.</p>
         </div>
         <Demo />
       </div></div>}
 
 
+
+      {p.id === 'quipu' && p.gallery.length > 0 && (
+        <section style={{ paddingBottom: '2rem' }}><div className="wrap">
+          <div className="sec-head reveal"><h2>1.er puesto en la <em>Hackatón Global del Quipu</em></h2><p>Haz clic para ampliar.</p></div>
+          <Gallery items={p.gallery} />
+        </div></section>
+      )}
 
       <div className="wrap next">
         <Link to="/#proyectos" className="back" style={{ margin: 0 }}>← Todos</Link>

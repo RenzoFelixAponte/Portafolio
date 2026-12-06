@@ -233,13 +233,11 @@ function Stills() {
 export default function Quipu() {
   return (
     <>
-      <div className="demo-block"><h3>Mira la demo real</h3><Video /></div>
       <div className="demo-block"><h3>1. La pregunta: el registro de Huánuco</h3><Model /></div>
       <div className="demo-block"><h3>2. Prueba tú la regla del par</h3><PairRule /></div>
       <div className="demo-block"><h3>3. De 3.756 ventanas a 344 coincidencias</h3><Funnel /></div>
       <div className="demo-block"><h3>4. ¿Es real o es azar? 999 barajas</h3><Shuffle /></div>
-      <div className="demo-block"><h3>5. Los 5 candidatos · cambia los pesos</h3><Ranking /></div>
-      <div className="demo-block" style={{ marginBottom: 0 }}><h3>6. El visor 3D que construimos</h3><Stills /></div>
+      <div className="demo-block" style={{ marginBottom: 0 }}><h3>5. Los 5 candidatos · cambia los pesos</h3><Ranking /></div>
     </>
   )
 }

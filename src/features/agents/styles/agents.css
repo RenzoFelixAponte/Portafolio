@@ -339,3 +339,10 @@ pre.code{margin-top:.6rem;background:var(--ink);color:#D9D6CE;padding:.9rem 1rem
 .fx-role p small{display:block;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--stamp);margin:0 0 .3rem!important}
 .fx-role>em{display:block;margin-top:1.2rem;font-family:Fraunces,serif;font-size:1rem;color:var(--ink-3)}
 @media(max-width:900px){.fx-role>div{grid-template-columns:1fr}}
+
+/* Portada en dos columnas: el texto y la animación */
+.ag-hero-grid{display:grid;grid-template-columns:1fr minmax(320px,460px);gap:4rem;align-items:center}
+.ag-hero-grid .ag-hero-text h1{font-size:clamp(3rem,6.6vw,6.4rem)}
+.ag-hero-anim{box-shadow:0 30px 70px rgba(20,23,31,.16)}
+.ag-hero-anim p{padding:.7rem 0 0;font-family:Fraunces,serif;font-style:italic;font-size:.9rem;color:var(--ink-3);text-align:center;background:var(--paper)}
+@media(max-width:900px){.ag-hero-grid{grid-template-columns:1fr;gap:2.4rem}.ag-hero-anim{max-width:460px;margin:0 auto;width:100%}}

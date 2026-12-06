@@ -1,0 +1,55 @@
+/* Animación para redes. Lienzo fijo de 1080 × 1350 escalado a la ventana. */
+.pp-wrap{position:fixed;inset:0;z-index:500;background:#0c0d10;display:grid;place-items:center;overflow:hidden}
+.pp-stage{--paper:#F3EEE3;--paper-2:#EAE3D4;--ink:#14171F;--mute:#6B6F78;--stamp:#C2412D;--ok:#2F7A5B;position:absolute;left:50%;top:50%;width:1080px;height:1350px;margin:-675px 0 0 -540px;background:var(--paper);color:var(--ink);overflow:hidden;font-family:Inter,sans-serif}
+.pp-top{position:absolute;left:80px;right:80px;top:64px;display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:22px;color:var(--mute);border-bottom:1.5px solid #14171F26;padding-bottom:22px;z-index:2}
+.pp-scene{position:absolute;inset:0;padding:190px 80px 80px;visibility:hidden}
+.pp-scene h1,.pp-scene h2{font-family:Fraunces,serif;font-weight:300;letter-spacing:-.035em;line-height:1.02}
+.pp-scene h1{font-size:104px}
+.pp-scene h2{font-size:66px}
+.pp-scene em{font-style:italic;color:var(--stamp)}
+.pp-m1{display:block;overflow:hidden;padding-bottom:.08em}
+.pp-l{display:inline-block}
+
+/* 1 */
+.pp-card{position:absolute;left:80px;right:80px;bottom:150px;border:2px solid var(--ink);background:#fff8;padding:44px 48px;font-family:Fraunces,serif;font-size:46px;line-height:1.2}
+.pp-card small{display:block;font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--mute);margin-bottom:14px}
+.pp-q{position:absolute;right:36px;top:-34px;font-family:"JetBrains Mono",monospace;font-size:30px;letter-spacing:.1em;color:var(--stamp);border:4px solid var(--stamp);border-radius:6px;padding:10px 18px;background:var(--paper)}
+
+/* 2 */
+.pp-lane{position:absolute;top:372px;width:340px;text-align:center;border-top:2px solid var(--ink);padding-top:12px}
+.pp-lane b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:40px}
+.pp-lane small{font-size:22px;color:var(--mute)}
+.pp-gate{position:absolute;width:300px;height:6px;background:var(--ink);transform-origin:center}
+.pp-gate span{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.14em;color:var(--stamp)}
+.pp-abs{position:absolute;font-family:Fraunces,serif;font-style:italic;font-size:24px;color:var(--mute)}
+.pp-dot{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;visibility:hidden}
+.pp-dot.ok{background:var(--ok)}
+.pp-dot.bad{background:var(--stamp)}
+.pp-dot.abs{background:transparent;border:3px solid var(--mute)}
+.pp-res{position:absolute;top:1075px;width:340px;text-align:center}
+.pp-res b{display:block;font-family:Fraunces,serif;font-weight:300;font-size:104px;line-height:1;letter-spacing:-.04em;color:var(--stamp)}
+.pp-res span{font-size:22px;color:var(--mute);line-height:1.3}
+.pp-legend{position:absolute;left:80px;right:80px;bottom:46px;display:flex;justify-content:center;gap:40px;font-size:20px;color:var(--mute)}
+.pp-legend i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;vertical-align:-2px}
+.pp-legend i.ok{background:var(--ok)} .pp-legend i.bad{background:var(--stamp)} .pp-legend i.abs{border:3px solid var(--mute)}
+
+/* 3 */
+.s3 ol{list-style:none;margin-top:70px;border-top:2px solid var(--ink)}
+.s3 li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:34px 0;border-bottom:1.5px solid #14171F22}
+.s3 li span{font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--stamp);padding-top:10px}
+.s3 li b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:46px;letter-spacing:-.02em;line-height:1.1}
+.s3 li p{margin-top:10px;font-size:26px;color:#3A3F4B;line-height:1.4}
+
+/* 4 */
+.s4{display:flex;flex-direction:column;justify-content:center}
+.pp-bots{display:flex;justify-content:space-between;margin-bottom:70px}
+.s4 h2{font-size:104px}
+.pp-foot{margin-top:70px;border-top:2px solid var(--ink);padding-top:26px;display:flex;flex-direction:column;gap:10px;font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--mute)}
+.pp-foot span:last-child{color:var(--ink)}
+
+.pp-hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#888;font:12px Inter,sans-serif}
+.pp-hint code{color:#ccc}
+
+/* Versión embebida en la página del proyecto */
+.pp-embed{position:relative;width:100%;aspect-ratio:1080/1350;overflow:hidden;border:1px solid #14171F29}
+.pp-stage.embedded{left:0;top:0;margin:0;transform-origin:0 0}

@@ -1,0 +1,24 @@
+/* Estilos del robot: los importa Robot.jsx, así funciona en cualquier página. */
+.robot{overflow:visible;height:auto}
+.robot .bot{transform-origin:70px 160px;animation:rb-bob 3.4s ease-in-out infinite}
+@keyframes rb-bob{50%{transform:translateY(-5px)}}
+.robot .eye{transform-box:fill-box;transform-origin:center;animation:rb-blink 4.6s infinite}
+@keyframes rb-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.robot .ant{animation:rb-ping 1.8s ease-in-out infinite}
+@keyframes rb-ping{50%{r:8;opacity:.6}}
+.robot .eyes,.robot .eyes-ok,.robot .eyes-no{transition:opacity .25s}
+.robot .eyes-ok,.robot .eyes-no{opacity:0}
+.robot[data-mood=ok] .eyes,.robot[data-mood=no] .eyes{opacity:0}
+.robot[data-mood=ok] .eyes-ok,.robot[data-mood=no] .eyes-no{opacity:1}
+.robot .mag{transform-origin:104px 124px;animation:rb-sway 2.6s ease-in-out infinite}
+@keyframes rb-sway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+.robot .pen{transform-origin:106px 128px;animation:rb-write 1.2s ease-in-out infinite}
+@keyframes rb-write{0%,100%{transform:rotate(-8deg) translateX(0)}50%{transform:rotate(6deg) translateX(5px)}}
+.robot .stamp{transform-origin:104px 118px;animation:rb-stampidle 3s ease-in-out infinite}
+@keyframes rb-stampidle{50%{transform:translateY(-4px)}}
+.robot[data-hit="1"] .stamp{animation:rb-slam .5s ease-out 1,rb-stampidle 3s .5s ease-in-out infinite}
+@keyframes rb-slam{0%{transform:translateY(-14px)}55%{transform:translateY(10px)}100%{transform:translateY(0)}}
+.robot[data-hit="1"] .bot{animation:rb-shake .4s 1,rb-bob 3.4s .4s ease-in-out infinite}
+@keyframes rb-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.robot.still .bot,.robot.still .mag,.robot.still .pen,.robot.still .stamp{animation:none}
+

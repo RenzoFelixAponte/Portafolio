@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { projects, certs } from '../data.js'
 import { useReveal, CountUp } from '../components.jsx'
+import AgentsCover from '../features/agents/components/Cover.jsx'
 
 const words = ['sistemas multi-agente.', 'modelos de lenguaje.', 'búsqueda semántica.', 'IA que llega a producción.']
 
@@ -20,13 +21,13 @@ function Typer() {
 }
 
 const genCovers = {
-  'react-agents': ['ReAct', ['Thought: buscar evidencia', 'Action: web_search()', 'Observation: 4 fuentes', 'Final: informe ✓'], '#7E9CFF'],
   buscador: ['k-NN', ['query → vec[512]', 'cos(q, x) = 0.93', 'texto · imagen · audio', 'top-5 en 3 ms'], '#C8A96A'],
   flexipase: ['kafka', ['webhook #101 ×2', 'key = mp_payment_id', 'ON CONFLICT DO NOTHING', '1 cobro · 1 QR ✓'], '#1F9D74'],
   transferencias: ['kafka', ['cuentas → evento', 'topic: transfer.done', 'notificaciones ←', 'docker compose up'], '#E0A526'],
 }
 
 function Cover({ p }) {
+  if (p.id === 'react-agents') return <AgentsCover />
   if (p.cover) return <img src={p.cover} alt={p.title} loading="lazy" style={{ objectPosition: p.coverPos || 'center', background: p.coverBg, objectFit: p.coverFit }} />
   const [big, lines, color] = genCovers[p.id]
   return (

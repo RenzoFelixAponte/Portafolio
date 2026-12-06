@@ -1,0 +1,22 @@
+/* Portada de la tarjeta del proyecto (página de inicio). Todo bajo .acov. */
+.acov{--paper:#F3EEE3;--ink:#14171F;--stamp:#C2412D;--ok:#2F7A5B;position:absolute;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:3.4rem 1.6rem 1.3rem;overflow:hidden}
+.acov-head{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.68rem;color:#6B6F78;border-bottom:1px solid #14171F22;padding-bottom:.6rem}
+.acov-row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;align-items:end}
+.acov-wire{position:absolute;left:0;right:0;top:46%;width:100%;height:40px}
+.acov-wire path{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.5;stroke-dasharray:2 6;vector-effect:non-scaling-stroke;animation:acov-dash 1.2s linear infinite}
+@keyframes acov-dash{to{stroke-dashoffset:-16}}
+.acov-bot{position:relative;z-index:1;opacity:.45;transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.acov-bot.on{opacity:1;transform:translateY(-4px)}
+.acov-pkt{position:absolute;z-index:2;top:calc(46% + 17px);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%}
+.acov-pkt.fwd{background:var(--ink);animation:acov-f 1.2s cubic-bezier(.2,.7,.2,1) both}
+.acov-pkt.back{background:var(--stamp);animation:acov-b 1.2s cubic-bezier(.2,.7,.2,1) both}
+.acov-pkt.out{background:var(--ok);animation:acov-o 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes acov-f{from{left:22%;opacity:0}20%,80%{opacity:1}to{left:45%;opacity:0}}
+@keyframes acov-b{from{left:45%;opacity:0}20%,80%{opacity:1}to{left:22%;opacity:0}}
+@keyframes acov-o{from{left:55%;opacity:0}20%,80%{opacity:1}to{left:78%;opacity:0}}
+.acov-stamp{position:absolute;right:1.4rem;top:3.1rem;z-index:3;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;padding:.3rem .6rem;border:2px solid;border-radius:3px;animation:acov-st .4s cubic-bezier(.2,.7,.2,1) both}
+.acov-stamp.no{color:var(--stamp)} .acov-stamp.ok{color:var(--ok)}
+@keyframes acov-st{from{transform:scale(2) rotate(-12deg);opacity:0}to{transform:rotate(-5deg);opacity:1}}
+.acov-title{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.03em;line-height:1;border-top:1px solid var(--ink);padding-top:.7rem}
+.acov-title em{color:var(--stamp)}
+.pcard:hover .acov-bot .robot .bot{animation-duration:1.2s}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo · Agentes que se revisan entre sí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F1E8;--cream-2:#ECE6D8;--cream-3:#E2DACA;--navy:#0B1B32;--navy-2:#132A4A;--navy-3:#1C3760;--blue:#2F5BEA;--blue-soft:#7E9CFF;--gold:#C8A96A;--muted:#5B6475;--mute-d:#9AA5B8;--ok:#1F9D74;--bad:#D9443A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:var(--cream);color:var(--navy);line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:300;letter-spacing:-.02em;line-height:1.08}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.76rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 2rem}
+section{padding:5.5rem 0}
+.dark{background:var(--navy);color:var(--cream)}
+.sec-head{margin-bottom:2.6rem;max-width:760px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem)}
+.sec-head p{margin-top:.8rem;color:var(--muted);font-size:1.05rem}
+.dark .sec-head p{color:var(--mute-d)}
+
+/* ---------- hero ---------- */
+.hero{padding:4rem 0 5rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);max-width:820px}
+.hero h1 em{color:var(--gold)}
+.hero p.lead{margin-top:1.2rem;max-width:620px;color:var(--mute-d);font-size:1.1rem}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.2rem}
+.card{background:var(--navy-2);border-radius:22px;padding:1.6rem 1.6rem 1.8rem;transition:transform .35s,background .35s;cursor:default}
+.card:hover{transform:translateY(-6px);background:var(--navy-3)}
+.card .rb{height:200px;display:grid;place-items:center}
+.card h3{font-size:1.5rem;margin-top:.6rem}
+.card .role{color:var(--gold);font-size:.85rem;margin-bottom:.7rem}
+.card p{color:#C5CEDD;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.chips span{font-size:.74rem;padding:.25rem .7rem;border-radius:99px;background:#ffffff14;color:var(--cream)}
+
+/* ---------- robots ---------- */
+.robot{width:150px;overflow:visible}
+.robot .bot{transform-origin:70px 160px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.robot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.robot .ant{animation:ping 1.8s ease-in-out infinite}
+@keyframes ping{50%{r:8;opacity:.6}}
+.robot .eyes-ok,.robot .eyes-no{opacity:0;transition:opacity .2s}
+.robot[data-mood=ok] .eyes,.robot[data-mood=no] .eyes{opacity:0}
+.robot[data-mood=ok] .eyes-ok{opacity:1}
+.robot[data-mood=no] .eyes-no{opacity:1}
+.mag{transform-origin:104px 124px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+.pen{transform-origin:106px 128px;animation:write 1.2s ease-in-out infinite}
+@keyframes write{0%,100%{transform:rotate(-8deg) translateX(0)}50%{transform:rotate(6deg) translateX(5px)}}
+.stamp{transform-origin:104px 118px;animation:stampidle 3s ease-in-out infinite}
+@keyframes stampidle{50%{transform:translateY(-4px)}}
+.robot.hit .stamp{animation:slam .5s ease-out 1}
+@keyframes slam{0%{transform:translateY(-14px)}55%{transform:translateY(10px)}100%{transform:translateY(0)}}
+.robot.hit .bot{animation:shake .4s 1}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* ---------- arquitectura ---------- */
+.stagebox{position:relative;width:100%;overflow:hidden;background:var(--cream-2);border-radius:26px}
+.stage{position:relative;width:1180px;height:600px;transform-origin:0 0}
+.stage svg.links{position:absolute;inset:0;width:1180px;height:600px;pointer-events:none}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;transition:transform .35s,filter .35s,opacity .35s;opacity:.55}
+.node.on{opacity:1;transform:translate(-50%,-50%) scale(1.07)}
+.box{background:var(--cream);border-radius:16px;padding:.8rem 1rem;box-shadow:0 8px 22px rgba(11,27,50,.1)}
+.box b{display:block;font-size:.9rem;font-weight:500}
+.box small{display:block;font-size:.72rem;color:var(--muted);line-height:1.35;margin-top:.15rem}
+.node.on .box{box-shadow:0 12px 30px rgba(11,27,50,.22)}
+.nrob .lab{margin-top:.2rem;font-family:Fraunces,serif;font-size:1.15rem}
+.nrob .sub{font-size:.7rem;color:var(--muted);line-height:1.35;max-width:210px;margin:.2rem auto 0}
+.tools{display:flex;gap:.4rem;justify-content:center}
+.tools span{font-family:"JetBrains Mono",monospace;font-size:.7rem;background:var(--navy);color:var(--cream);padding:.28rem .6rem;border-radius:8px}
+.bad{color:var(--bad)} .okc{color:var(--ok)}
+.ctrl{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center}
+.btn{padding:.6rem 1.15rem;border-radius:99px;background:var(--cream-2);font-size:.86rem;transition:all .25s}
+.btn.on,.btn:hover{background:var(--navy);color:var(--cream)}
+.dark .btn{background:#ffffff14}
+.dark .btn.on,.dark .btn:hover{background:var(--gold);color:var(--navy)}
+.caption{margin-top:1rem;min-height:3.2rem;font-size:1rem;color:var(--navy);display:flex;gap:.8rem;align-items:flex-start}
+.caption i{flex:none;margin-top:.3rem;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.react{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.6rem}
+.rcard{background:var(--navy);color:var(--cream);border-radius:22px;padding:1.6rem 1.8rem}
+.rcard h3{font-size:1.4rem;margin-bottom:1rem}
+.line{display:grid;grid-template-columns:104px 1fr;gap:.8rem;padding:.55rem 0;border-top:1px solid #ffffff14;font-size:.88rem}
+.line:first-of-type{border-top:0}
+.line b{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:500}
+.t{color:var(--blue-soft)} .a{color:var(--gold)} .o{color:#7fd4b4}
+.rcard p.n{margin-top:1rem;font-size:.85rem;color:var(--mute-d)}
+.rcard ul{list-style:none}
+.rcard li{padding:.5rem 0;border-top:1px solid #ffffff14;font-size:.88rem;color:#D5DCEB}
+.rcard li:first-child{border-top:0}
+.rcard li b{color:var(--gold);font-weight:500}
+
+/* ---------- chat ---------- */
+.chatwrap{max-width:860px;margin:0 auto}
+.chat{background:var(--cream);color:var(--navy);border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.chat header{display:flex;align-items:center;gap:.8rem;padding:1rem 1.4rem;background:var(--cream-2)}
+.chat header .dot{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+.chat header b{font-weight:500;font-size:.95rem}
+.chat header small{display:block;color:var(--muted);font-size:.74rem;margin-top:-.2rem}
+.msgs{padding:1.6rem 1.6rem 1rem;height:560px;overflow-y:auto;display:flex;flex-direction:column;gap:1.3rem;scroll-behavior:smooth}
+.u{align-self:flex-end;max-width:78%;background:var(--navy);color:var(--cream);padding:.8rem 1.1rem;border-radius:18px 18px 4px 18px;font-size:.95rem}
+.u small{display:block;color:var(--mute-d);font-size:.7rem;margin-top:.25rem}
+.as{display:flex;gap:.8rem;animation:up .4s both}
+.as .av{flex:none;width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;margin-top:.1rem}
+.as .body{flex:1;min-width:0}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.step{margin-bottom:.7rem;animation:up .4s both}
+.who{font-size:.74rem;font-weight:600;letter-spacing:.02em;margin-bottom:.25rem;display:flex;gap:.5rem;align-items:center}
+.who.i{color:var(--blue)} .who.a2{color:#9a7a2c} .who.r{color:var(--ok)} .who.s{color:var(--muted)}
+.think{background:var(--cream-2);border-radius:14px;padding:.75rem 1rem;font-size:.88rem;color:#2b3b55;line-height:1.55}
+.think .k{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:500;margin-right:.4rem}
+.think .k.t{color:var(--blue)} .think .k.a{color:#9a7a2c} .think .k.o{color:var(--ok)}
+.tool{display:flex;gap:.6rem;flex-wrap:wrap}
+.tc{background:#fff;border:1px solid var(--cream-3);border-radius:12px;padding:.5rem .8rem;font-size:.8rem;display:flex;gap:.5rem;align-items:center}
+.tc i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pul 1.2s infinite}
+@keyframes pul{50%{opacity:.3}}
+pre.code{margin-top:.5rem;background:var(--navy);color:#C8D3EA;padding:.8rem 1rem;border-radius:12px;font-size:.74rem;line-height:1.6;overflow-x:auto;font-family:"JetBrains Mono",monospace}
+.verdict{display:flex;gap:.9rem;align-items:center;border-radius:14px;padding:.8rem 1rem;font-size:.88rem}
+.verdict.ok{background:#1F9D7418;border:1.5px solid #1F9D7466}
+.verdict.no{background:#D9443A14;border:1.5px solid #D9443A66}
+.verdict b{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.08em;padding:.25rem .6rem;border-radius:6px;border:2px solid;transform:rotate(-3deg);white-space:nowrap}
+.verdict.ok b{color:var(--ok)} .verdict.no b{color:var(--bad)}
+.final{font-size:1rem;line-height:1.6}
+.final .src{display:inline-block;margin-top:.6rem;font-size:.74rem;background:var(--cream-2);padding:.2rem .6rem;border-radius:6px;color:var(--muted)}
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.meta span{font-size:.7rem;background:var(--cream-2);color:var(--muted);padding:.2rem .6rem;border-radius:99px}
+.typing{display:flex;gap:4px;padding:.4rem 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:pul 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.input{display:flex;gap:.7rem;align-items:center;margin:0 1.4rem 1.4rem;padding:.7rem 1rem;background:#fff;border:1px solid var(--cream-3);border-radius:16px;color:var(--mute-d);font-size:.9rem}
+.input span{flex:1}
+.input em{font-style:normal;background:var(--navy);color:var(--cream);width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.note{text-align:center;margin-top:1.1rem;color:var(--mute-d);font-size:.82rem}
+@media(max-width:900px){.team,.react{grid-template-columns:1fr}.wrap{padding:0 1.1rem}}
+</style>
+</head>
+<body>
+
+<!-- ============ EQUIPO ============ -->
+<section class="dark hero"><div class="wrap">
+  <h1>Agentes que <em>se revisan</em> entre sí</h1>
+  <p class="lead">Tres agentes con trabajos distintos. Uno investiga, otro desconfía de lo que el primero encontró y el tercero escribe solo lo que sobrevivió a la revisión.</p>
+  <div class="team" id="team"></div>
+</div></section>
+
+<!-- ============ ARQUITECTURA ============ -->
+<section><div class="wrap">
+  <div class="sec-head"><h2>La arquitectura completa, en acción</h2><p>Elige un caso y mira cómo viaja la pregunta: qué herramientas se usan, qué revisa el auditor y por qué una respuesta vuelve atrás.</p></div>
+  <div class="ctrl" id="scen"></div>
+  <div class="stagebox" id="sbox"><div class="stage" id="stage"><svg class="links" id="links"></svg></div></div>
+  <div class="caption"><i></i><span id="cap">Pulsa un caso para empezar.</span></div>
+
+  <div class="react">
+    <div class="rcard">
+      <h3>Cómo razona el modelo</h3>
+      <div class="line"><b class="t">Thought</b><span>El modelo piensa en voz alta qué le falta saber.</span></div>
+      <div class="line"><b class="a">Action</b><span>Elige una herramienta: kb[…], web[…], python[…] o calc[…].</span></div>
+      <div class="line"><b class="o">Observation</b><span>Llega el resultado de la herramienta y el ciclo se repite hasta escribir Final.</span></div>
+      <p class="n">La Observation la escribe siempre el sistema, nunca el modelo: un modelo de 7B tiende a inventarse lo que devolvió la herramienta.</p>
+    </div>
+    <div class="rcard">
+      <h3>Lo que lo mantiene honesto</h3>
+      <ul>
+        <li><b>Grafo cíclico.</b> Un rechazo devuelve el motivo al Investigador, hasta 3 rondas (5 en código).</li>
+        <li><b>Abstención.</b> Si el auditor sigue sin aprobar, el sistema prefiere no responder a entregar algo sin respaldo.</li>
+        <li><b>Búsqueda en paralelo.</b> La base vectorial y la web se consultan a la vez.</li>
+        <li><b>Modelo local.</b> Qwen2.5-7B en 4 bits sobre una GPU T4; un juez independiente de 120B mide los resultados.</li>
+        <li><b>Puertos y adaptadores.</b> Cambiar de modelo o de base vectorial es cambiar una pieza.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ CHAT ============ -->
+<section class="dark"><div class="wrap">
+  <div class="sec-head"><h2>Así se vería hablando con él</h2><p>Dos conversaciones reales guardadas de la evaluación. Se ve lo que el agente piensa, qué herramienta usa y el veredicto del auditor antes de responder.</p></div>
+  <div class="chatwrap">
+    <div class="ctrl" id="ctabs"></div>
+    <div class="chat">
+      <header><div class="dot" id="hdbot"></div><div><b>Agente verificador</b><small>Investigador · Auditor · Redactor</small></div><button class="btn" id="replay" style="margin-left:auto">↻ Repetir</button></header>
+      <div class="msgs" id="msgs"></div>
+      <div class="input"><span>Hazle una pregunta al agente…</span><em>↑</em></div>
+    </div>
+    <p class="note">Corridas reales de la evaluación (50 consultas). El texto original del modelo está en inglés.</p>
+  </div>
+</div></section>
+
+<script>
+/* ============ ROBOTS ============ */
+const COLS={inv:'#7E9CFF',aud:'#C8A96A',red:'#4FB391'}
+function robot(role,mood){
+  const c=COLS[role]
+  const props={
+    inv:`<g class="mag"><line x1="104" y1="124" x2="124" y2="146" stroke="#0B1B32" stroke-width="5" stroke-linecap="round"/><circle cx="102" cy="116" r="15" fill="#F5F1E8" fill-opacity=".35" stroke="#0B1B32" stroke-width="4.5"/></g>`,
+    aud:`<g class="stamp"><rect x="98" y="96" width="14" height="16" rx="5" fill="#0B1B32"/><rect x="90" y="112" width="30" height="9" rx="3" fill="#0B1B32"/><rect x="94" y="121" width="22" height="4" rx="2" fill="#D9443A"/></g>`,
+    red:`<g><rect x="96" y="132" width="34" height="26" rx="4" fill="#F5F1E8" stroke="#0B1B32" stroke-width="2.5" transform="rotate(8 113 145)"/><line x1="102" y1="141" x2="124" y2="143" stroke="#9AA5B8" stroke-width="2"/><line x1="102" y1="149" x2="120" y2="151" stroke="#9AA5B8" stroke-width="2"/></g><g class="pen"><rect x="100" y="104" width="6" height="30" rx="3" fill="#C8A96A" transform="rotate(26 103 119)"/><polygon points="110,130 114,138 106,134" fill="#0B1B32"/></g>`
+  }[role]
+  const extra={inv:`<path d="M30 44 q-8-6-6-14" stroke="#0B1B32" stroke-width="0"/>`,aud:'',red:''}[role]
+  return `<svg class="robot" viewBox="0 0 150 175" data-mood="${mood||''}">
+   <ellipse cx="70" cy="168" rx="40" ry="5" fill="#000" opacity=".16"/>
+   <g class="bot">
+    <line x1="70" y1="16" x2="70" y2="32" stroke="#0B1B32" stroke-width="4" stroke-linecap="round"/>
+    <circle class="ant" cx="70" cy="12" r="6.5" fill="${role==='aud'?'#D9443A':'#C8A96A'}"/>
+    <rect x="22" y="50" width="10" height="24" rx="5" fill="${c}"/><rect x="108" y="50" width="10" height="24" rx="5" fill="${c}"/>
+    <rect x="28" y="32" width="84" height="66" rx="22" fill="#F5F1E8"/>
+    <rect x="38" y="43" width="64" height="40" rx="15" fill="#132A4A"/>
+    <g class="eyes"><ellipse class="eye" cx="57" cy="62" rx="6.5" ry="8" fill="#C8A96A"/><ellipse class="eye" cx="83" cy="62" rx="6.5" ry="8" fill="#C8A96A"/></g>
+    <g class="eyes-ok" fill="none" stroke="#7fd4b4" stroke-width="4.5" stroke-linecap="round"><path d="M50 64 q7-10 14 0"/><path d="M76 64 q7-10 14 0"/></g>
+    <g class="eyes-no" stroke="#ff8a80" stroke-width="4.5" stroke-linecap="round"><path d="M51 56 l12 12 M63 56 l-12 12"/><path d="M77 56 l12 12 M89 56 l-12 12"/></g>
+    <path d="M58 76 q12 6 24 0" fill="none" stroke="#C8A96A" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <rect x="40" y="102" width="60" height="52" rx="18" fill="${c}"/>
+    <circle cx="70" cy="126" r="8.5" fill="#F5F1E8"/><circle cx="70" cy="126" r="3.5" fill="#132A4A"/>
+    <rect x="50" y="152" width="16" height="14" rx="6" fill="#0B1B32"/><rect x="74" y="152" width="16" height="14" rx="6" fill="#0B1B32"/>
+    <path d="M42 112 q-14 14-8 32" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M98 112 q10 4 6 12" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+    ${props}
+   </g></svg>`
+}
+
+/* ============ EQUIPO ============ */
+const TEAM=[
+ ['inv','Investigador','Piensa y busca','Razona paso a paso, decide qué herramienta usar y junta la evidencia antes de contestar.',['base vectorial','web','python','calculadora']],
+ ['aud','Auditor','Desconfía','No pregunta si la respuesta «suena bien»: en código ejecuta las pruebas y en matemáticas resuelve el problema por su cuenta.',['reglas','ejecución de código','verificación']],
+ ['red','Redactor','Escribe lo aprobado','Solo recibe lo que el auditor aprobó y lo deja claro, con sus fuentes citadas.',['respuesta citada']]
+]
+document.getElementById('team').innerHTML=TEAM.map(([r,n,ro,d,t])=>`<div class="card"><div class="rb">${robot(r)}</div><h3>${n}</h3><div class="role">${ro}</div><p>${d}</p><div class="chips">${t.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')
+document.getElementById('hdbot').innerHTML=robot('aud').replace('class="robot"','class="robot" style="width:26px;height:auto"')
+
+/* ============ ARQUITECTURA ============ */
+const N={
+ q:{x:80,y:300,h:`<div class="box"><b>Pregunta</b><small>entra al grafo</small></div>`},
+ kb:{x:300,y:165,h:`<div class="box"><b>Base vectorial</b><small>ChromaDB · fragmentos<br>de Wikipedia</small></div>`},
+ web:{x:300,y:435,h:`<div class="box"><b>Búsqueda web</b><small>DuckDuckGo<br>en paralelo</small></div>`},
+ inv:{x:575,y:300,r:'inv',lab:'Investigador',sub:'Thought → Action → Observation',tools:true},
+ aud:{x:845,y:300,r:'aud',lab:'Auditor',sub:'Reglas · ejecuta pruebas · resuelve por su cuenta'},
+ red:{x:1075,y:150,r:'red',lab:'Redactor',sub:'Escribe y cita'},
+ out:{x:1075,y:380,h:`<div class="box"><b>Respuesta citada</b><small>con sus fuentes</small></div>`},
+ abs:{x:1075,y:530,h:`<div class="box"><b>Se abstiene</b><small>tras 3 rechazos</small></div>`},
+}
+const st=document.getElementById('stage')
+Object.entries(N).forEach(([id,n])=>{
+  const d=document.createElement('div'); d.className='node'+(n.r?' nrob':''); d.id='n-'+id; d.style.left=n.x+'px'; d.style.top=n.y+'px'
+  d.innerHTML=n.r?`<div class="rwrap">${robot(n.r)}</div><div class="lab">${n.lab}</div><div class="sub">${n.sub}</div>`:n.h
+  if(n.tools) d.insertAdjacentHTML('afterbegin',`<div class="tools" style="position:absolute;left:50%;top:-52px;transform:translateX(-50%);white-space:nowrap"><span>kb[ ]</span><span>web[ ]</span><span>python[ ]</span><span>calc[ ]</span></div>`)
+  st.appendChild(d)
+})
+/* enlaces (curvas) */
+const svg=document.getElementById('links'); const NS='http://www.w3.org/2000/svg'
+const E={
+ 'q-kb':['M150,300 C215,300 215,165 235,165','#9AA5B8'],
+ 'q-web':['M150,300 C215,300 215,435 235,435','#9AA5B8'],
+ 'kb-inv':['M368,165 C470,165 470,255 500,262','#9AA5B8'],
+ 'web-inv':['M368,435 C470,435 470,345 500,338','#9AA5B8'],
+ 'inv-aud':['M650,300 L770,300','#2F5BEA'],
+ 'aud-inv':['M845,400 C845,560 575,560 575,405','#D9443A'],
+ 'aud-red':['M915,270 C990,240 1000,160 1010,155','#1F9D74'],
+ 'red-out':['M1075,262 L1075,348','#1F9D74'],
+ 'aud-abs':['M915,340 C990,400 1000,510 1010,525','#C8A96A'],
+}
+const P={}
+Object.entries(E).forEach(([id,[d,c]])=>{
+  const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',c); p.setAttribute('stroke-width','2.4'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-dasharray','2 8'); p.setAttribute('opacity','.55'); svg.appendChild(p); P[id]=p
+})
+const lbl=document.createElementNS(NS,'text'); lbl.setAttribute('x',700); lbl.setAttribute('y',585); lbl.setAttribute('fill','#D9443A'); lbl.setAttribute('font-size','13'); lbl.setAttribute('text-anchor','middle'); lbl.textContent='el motivo del rechazo vuelve al Investigador'; svg.appendChild(lbl)
+/* escalar al ancho */
+const sbox=document.getElementById('sbox')
+function fit(){const k=Math.min(1,sbox.clientWidth/1180); st.style.transform=`scale(${k})`; sbox.style.height=600*k+'px'}
+fit(); addEventListener('resize',fit)
+
+const $=id=>document.getElementById(id)
+const setOn=(ids)=>Object.keys(N).forEach(k=>$('n-'+k).classList.toggle('on',ids.includes(k)))
+const mood=(role,m,hit)=>{const r=$('n-'+role).querySelector('.robot'); r.dataset.mood=m||''; if(hit){r.classList.remove('hit'); void r.getBoundingClientRect(); r.classList.add('hit')}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+function travel(ids,color,ms=900){
+  return new Promise(res=>{
+    const d0=document.createElementNS(NS,'circle'); d0.setAttribute('r',9); d0.setAttribute('fill',color); svg.appendChild(d0)
+    const ps=ids.map(i=>P[i])
+    ps.forEach(p=>{p.setAttribute('opacity','1');p.setAttribute('stroke-dasharray','none')})
+    let t0=null
+    const lens=ps.map(p=>p.getTotalLength()), tot=lens.reduce((a,b)=>a+b,0)
+    function f(ts){t0=t0||ts; let k=Math.min((ts-t0)/ms,1); let d=k*tot, i=0; while(i<ps.length-1&&d>lens[i]){d-=lens[i];i++}
+      const pt=ps[i].getPointAtLength(Math.min(d,lens[i])); d0.setAttribute('cx',pt.x); d0.setAttribute('cy',pt.y)
+      if(k<1) requestAnimationFrame(f); else {d0.remove(); ps.forEach(p=>{p.setAttribute('opacity','.55');p.setAttribute('stroke-dasharray','2 8')}); res()}}
+    requestAnimationFrame(f)
+  })
+}
+const B='#7E9CFF',R='#D9443A',G='#1F9D74',Y='#C8A96A'
+const SCEN={
+ ok:{t:'Aprueba a la primera',steps:[
+  ['Entra la pregunta: «¿qué tan grande es BMC Software en Houston?»',['q'],[],()=>0],
+  ['Se consultan la base vectorial y la web al mismo tiempo.',['q','kb','web'],[['q-kb',null,Y],['q-web',null,Y]],0],
+  ['El Investigador recibe ambas evidencias y razona sobre ellas.',['kb','web','inv'],[['kb-inv',null,B],['web-inv',null,B]],0],
+  ['Su respuesta pasa al Auditor, que la contrasta con la evidencia.',['inv','aud'],[['inv-aud',null,B]],0],
+  ['Aprobado: cada afirmación tiene respaldo. El Redactor la deja en limpio.',['aud','red'],[['aud-red',null,G]],'ok'],
+  ['Sale la respuesta final con sus fuentes citadas.',['red','out'],[['red-out',null,G]],0]]},
+ no:{t:'Rechazo y corrección',steps:[
+  ['Pregunta de código: escribir una función con 3 pruebas.',['q'],[],0],
+  ['El Investigador razona, escribe una primera versión y la entrega.',['q','inv'],[['q-kb','kb-inv',B]],0],
+  ['El Auditor no opina: ejecuta el código con las pruebas del enunciado y falla una.',['inv','aud'],[['inv-aud',null,B]],'no'],
+  ['Rechazado. El error vuelve al Investigador como retroalimentación.',['aud','inv'],[['aud-inv',null,R]],0],
+  ['Ronda 2: reconoce que usó replace, cambia de enfoque, ejecuta y la Observation dice «ok».',['inv'],[['aud-inv',null,B]],0],
+  ['El Auditor vuelve a ejecutarlo: todas las pruebas pasaron. Aprobado.',['inv','aud','red'],[['inv-aud','aud-red',G]],'ok'],
+  ['El Redactor entrega el código que de verdad se ejecutó.',['red','out'],[['red-out',null,G]],0]]},
+ ab:{t:'Se abstiene',steps:[
+  ['Problema de matemáticas. La respuesta del Investigador es correcta.',['q','inv'],[['q-kb','kb-inv',B]],0],
+  ['El Auditor lo revisa en texto libre… y la rechaza.',['inv','aud'],[['inv-aud',null,B]],'no'],
+  ['Vuelve al Investigador. Segundo intento, segundo rechazo.',['aud','inv'],[['aud-inv','inv-aud',R]],'no'],
+  ['Tercer rechazo. El sistema prefiere no responder a insistir.',['aud','abs'],[['aud-abs',null,Y]],'no'],
+  ['Por eso cambiamos al auditor: ahora resuelve el problema por su cuenta y solo rechaza si los números no coinciden.',['aud'],[],'ok']]},
+}
+let run=0
+async function play(key){
+  const my=++run, S=SCEN[key]
+  document.querySelectorAll('#scen .btn').forEach(b=>b.classList.toggle('on',b.dataset.k===key))
+  mood('aud','')
+  for(const [txt,on,paths,m] of S.steps){
+    if(my!==run) return
+    $('cap').textContent=txt; setOn(on)
+    if(!m) mood('aud','')
+    if(paths.length) await Promise.all(paths.map(pp=>travel(pp.slice(0,-1).filter(Boolean),pp[pp.length-1],pp.length>3?1500:950)))
+    if(m){ mood('aud',m,true) }
+    await sleep(900)
+  }
+  setOn([]); mood('aud','')
+}
+$('scen').innerHTML=Object.entries(SCEN).map(([k,v])=>`<button class="btn" data-k="${k}">${v.t}</button>`).join('')
+$('scen').addEventListener('click',e=>{const k=e.target.dataset.k; if(k) play(k)})
+play('no')
+
+/* ============ CHAT ============ */
+const CHATS={
+ wiki:{tab:'Pregunta de Wikipedia',q:'how big is bmc software in houston, tx',tag:'pregunta de WikiQA',steps:[
+  {w:['s','Sistema'],h:`<div class="tool"><div class="tc"><i></i>Base vectorial · 3 fragmentos</div><div class="tc"><i></i>Web · 2 resultados</div></div>`,d:1200},
+  {w:['i','Investigador'],h:`<div class="think"><span class="k t">Thought</span>From the observations, I can see that the size of BMC Software in Houston, TX, is related to the number of employees.</div>`,d:1500},
+  {w:['i','Investigador'],h:`<div class="think"><span class="k a">Action</span>kb[size of BMC Software in Houston, TX]</div>`,d:1100},
+  {w:['s','Sistema'],h:`<div class="think"><span class="k o">Observation</span>[BMC Software] Employing over 6,000, BMC is often credited with pioneering the BSM concept as a way to help better align IT operations with business needs.</div>`,d:1500},
+  {w:['i','Investigador'],h:`<div class="think"><span class="k t">Thought</span>The observation indicates that BMC Software employs over 6,000 people.</div>`,d:1300},
+  {w:['a2','Auditor'],h:`<div class="verdict ok"><b>APROBADO</b><span>Ronda 1 · la respuesta tiene evidencia recuperada que la respalda.</span></div>`,mood:'ok',d:1400},
+  {w:['r','Redactor'],h:`<div class="final">BMC Software in Houston, TX has an employee base of over 6,000 people.<br><span class="src">Fuente · BMC Software</span></div><div class="meta"><span>1 ronda</span><span>fidelidad 1,0</span><span>19,6 s</span></div>`,d:0},
+ ]},
+ code:{tab:'Código con rechazo',q:'Escribe una función que quite la primera y la última aparición de un carácter. Debe pasar: remove_Occ("hello","l") == "heo", remove_Occ("abcda","a") == "bcd", remove_Occ("PHP","P") == "H".',tag:'problema MBPP #11',steps:[
+  {w:['i','Investigador'],h:`<div class="think"><span class="k a">Action</span>python[…]  — escribe una primera versión (usaba replace) y la entrega.</div>`,d:1400},
+  {w:['a2','Auditor'],h:`<div class="verdict no"><b>RECHAZADO</b><span>No opina: ejecuta el código con las pruebas del enunciado.<br><span class="mono">assert remove_Occ("abcda","a") == "bcd" → AssertionError</span></span></div>`,mood:'no',d:1800},
+  {w:['s','Sistema'],h:`<div class="think">El error vuelve al Investigador como retroalimentación. Empieza la ronda 2.</div>`,d:1300},
+  {w:['i','Investigador'],h:`<div class="think"><span class="k t">Thought</span>The previous solution did not work because it used <code>replace</code>… We need to find the indices of the first and last occurrences and then construct the new string without those characters.</div>`,d:1900},
+  {w:['i','Investigador'],h:`<div class="think"><span class="k a">Action</span>python[…]</div><pre class="code">def remove_Occ(s, ch):
+    first_index = s.find(ch)
+    last_index = s.rfind(ch)
+    if first_index == -1 or last_index == -1:
+        return s
+    if first_index == last_index:
+        return s[:first_index] + s[first_index+1:]
+    return s[:first_index] + s[first_index+1:last_index] + s[last_index+1:]</pre>`,d:1900},
+  {w:['s','Sistema'],h:`<div class="think"><span class="k o">Observation</span>ok &nbsp;<span style="color:var(--muted)">(la escribe el sistema, no el modelo)</span></div>`,d:1300},
+  {w:['a2','Auditor'],h:`<div class="verdict ok"><b>APROBADO</b><span>Ronda 2 · todas las pruebas pasaron.</span></div>`,mood:'ok',d:1500},
+  {w:['r','Redactor'],h:`<div class="final">Entrega la función que se ejecutó, sin reescribirla.</div><div class="meta"><span>2 rondas</span><span>fidelidad 1,0</span><span>96 s</span></div>`,d:0},
+ ]},
+}
+const ROLE={i:'inv',a2:'aud',r:'red',s:null}
+let crun=0, ckey='wiki'
+async function chat(key){
+  ckey=key; const my=++crun, C=CHATS[key], box=$('msgs')
+  document.querySelectorAll('#ctabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.k===key))
+  box.innerHTML=`<div class="u">${C.q}<small>${C.tag}</small></div>`
+  await sleep(700)
+  for(const s of C.steps){
+    if(my!==crun) return
+    const [cls,name]=s.w, role=ROLE[cls]
+    const row=document.createElement('div'); row.className='as'
+    row.innerHTML=`<div class="av">${role?robot(role).replace('class="robot"','class="robot" style="width:26px;height:auto"'):'<span style="color:#C8A96A;font-size:1rem">·</span>'}</div><div class="body"><div class="who ${cls}">${name}</div><div class="typing"><i></i><i></i><i></i></div></div>`
+    box.appendChild(row); box.scrollTop=box.scrollHeight
+    await sleep(650)
+    if(my!==crun) return
+    row.querySelector('.typing').outerHTML=`<div class="step">${s.h}</div>`
+    if(s.mood){const r=row.querySelector('.robot'); if(r) r.dataset.mood=s.mood}
+    box.scrollTop=box.scrollHeight
+    await sleep(s.d)
+  }
+}
+$('ctabs').innerHTML=Object.entries(CHATS).map(([k,v])=>`<button class="btn" data-k="${k}">${v.tab}</button>`).join('')
+$('ctabs').addEventListener('click',e=>{const k=e.target.dataset.k; if(k) chat(k)})
+$('replay').onclick=()=>chat(ckey)
+chat('wiki')
+</script>
+</body>
+</html>

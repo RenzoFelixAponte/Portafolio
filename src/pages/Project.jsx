@@ -6,6 +6,7 @@ import { ScrollStory } from '../Flow.jsx'
 import { flows, shots } from '../flows.js'
 import PatrimonioStory from '../demos/PatrimonioStory.jsx'
 import QuipuShowcase from '../demos/Quipu3D.jsx'
+import AgentsCase from '../features/agents/index.jsx'
 
 export default function Project() {
   const { id } = useParams()
@@ -14,6 +15,7 @@ export default function Project() {
   useReveal()
   if (!p) return <div className="wrap phero"><Link to="/" className="back">← Volver</Link><h1>Proyecto no encontrado</h1></div>
   const next = projects[(idx + 1) % projects.length]
+  if (p.id === 'react-agents') return <AgentsCase p={p} next={next} />
   const Demo = p.hideDemo ? null : demos[p.demo]
 
   return (

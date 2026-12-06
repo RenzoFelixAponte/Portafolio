@@ -28,7 +28,7 @@ const genCovers = {
 }
 
 function Cover({ p }) {
-  if (p.cover) return <img src={p.cover} alt={p.title} loading="lazy" style={{ objectPosition: p.coverPos || 'center' }} />
+  if (p.cover) return <img src={p.cover} alt={p.title} loading="lazy" style={{ objectPosition: p.coverPos || 'center', background: p.coverBg, objectFit: p.coverFit }} />
   const [big, lines, color] = genCovers[p.id]
   return (
     <div style={{ position: 'absolute', inset: 0, padding: '3.8rem 2rem 1.6rem', background: `radial-gradient(circle at 80% 20%, ${color}33, transparent 55%), #0E2240`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
@@ -101,7 +101,7 @@ export default function Home() {
         <div className="pgrid">
           {list.map((p) => (
             <Link to={`/proyecto/${p.id}`} className="pcard reveal" key={p.id}>
-              <div className="cover"><Cover p={p} /><span className="live">Demo interactiva</span></div>
+              <div className="cover"><Cover p={p} />{!p.hideDemo && <span className="live">Demo interactiva</span>}</div>
               <div className="info">
                 <div className="kind">{p.kind} · {p.year}</div>
                 <h3>{p.short}</h3>

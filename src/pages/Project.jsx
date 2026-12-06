@@ -39,7 +39,7 @@ export default function Project() {
         </div></section>
       )}
 
-      {p.id === 'sonata' && <PatrimonioStory />}
+      {p.id === 'patrimonio-3d' && <PatrimonioStory />}
 
       {flows[p.demo] && <ScrollStory key={p.id} id={p.id} flow={flows[p.demo]} shot={shots[p.demo]} title="Así funciona · baja para avanzar" />}
 

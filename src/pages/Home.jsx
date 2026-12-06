@@ -158,6 +158,16 @@ export default function Home() {
         <div className="sec-head reveal"><h2>Experiencia</h2><span style={{ fontFamily: 'Fraunces', color: 'var(--gold)' }}>~2 años</span></div>
         <div className="timeline">
           <div className="job reveal">
+            <div className="when">Sep. 2025 – Sep. 2026<br />Madrid · remoto</div>
+            <div>
+              <h3>Ingeniero de IA e Investigador</h3>
+              <div className="co">Plataforma de IA para una editorial educativa</div>
+              <ul>
+                <li>Trabajé en agentes de IA para redactar y revisar libros de texto universitarios.</li>
+              </ul>
+            </div>
+          </div>
+          <div className="job reveal">
             <div className="when">Ene. 2025 – Oct. 2025<br />Lima · híbrido</div>
             <div>
               <h3>Desarrollador Backend</h3>

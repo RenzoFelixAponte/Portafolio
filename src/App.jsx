@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Project from './pages/Project.jsx'
 import HallucinationPost from './features/agents/post/HallucinationPost.jsx'
+import ArchPost from './features/agents/post/ArchPost.jsx'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/proyecto/:id" element={<Project />} />
         <Route path="/post/agentes" element={<HallucinationPost />} />
+        <Route path="/post/arquitectura" element={<ArchPost />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <footer><div className="wrap"><span>© 2026 Renzo Felix Aponte</span><span>Hecho en React · Lima, Perú</span></div></footer>

@@ -53,3 +53,14 @@
 /* Versión embebida en la página del proyecto */
 .pp-embed{position:relative;width:100%;aspect-ratio:1080/1350;overflow:hidden;border:1px solid #14171F29}
 .pp-stage.embedded{left:0;top:0;margin:0;transform-origin:0 0}
+
+/* Video del diagrama (1920 × 1080) */
+.ap-stage{--paper:#F3EEE3;--paper-2:#EAE3D4;position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;background:var(--paper);color:#14171F;overflow:hidden;padding:56px 110px 0}
+.ap-top{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:20px;color:#6B6F78;border-bottom:1.5px solid #14171F26;padding-bottom:18px}
+.ap-h{font-family:Fraunces,serif;font-weight:300;font-size:56px;letter-spacing:-.03em;line-height:1.05;margin:30px 0 18px}
+.ap-h em{font-style:italic;color:#C2412D}
+.ap-arch .ag-btn{font-size:22px;pointer-events:none}
+.ap-arch .ag-ctrl{margin-bottom:12px}
+.ap-arch .stagebox{background:transparent;border:0}
+.ap-arch .ag-cap{font-size:32px;margin-top:6px}
+.ap-arch .ag-cap i{font-size:20px}

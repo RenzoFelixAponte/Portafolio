@@ -4,7 +4,8 @@ import { useInView } from '../motion/useInView.js'
 import { sleep } from '../data/constants.js'
 import { N, E, SCEN, STAGE } from '../data/architecture.js'
 
-export default function Architecture() {
+/* auto: recorre los tres casos en bucle (para grabar video). fill: escala al ancho sin tope. */
+export default function Architecture({ auto = false, fill = false }) {
   const box = useRef(null), svg = useRef(null), paths = useRef({}), run = useRef(0)
   const [k, setK] = useState(1)
   const [on, setOn] = useState([])
@@ -14,7 +15,7 @@ export default function Architecture() {
   const [vref, visible] = useInView({ threshold: 0.3 })
 
   useEffect(() => {
-    const fit = () => box.current && setK(Math.min(1, box.current.clientWidth / 1180))
+    const fit = () => box.current && setK(fill ? box.current.clientWidth / 1180 : Math.min(1, box.current.clientWidth / 1180))
     fit(); addEventListener('resize', fit)
     return () => removeEventListener('resize', fit)
   }, [])
@@ -54,8 +55,14 @@ export default function Architecture() {
       await sleep(1100)
     }
     if (my === run.current) { setOn([]); setAud({ m: '', hit: 0 }) }
+    if (auto && my === run.current) {
+      const keys = Object.keys(SCEN), next = keys[(keys.indexOf(key) + 1) % keys.length]
+      if (next === keys[0]) window.__archDone = true
+      await sleep(900)
+      if (my === run.current) play(next)
+    }
   }
-  useEffect(() => { if (visible) play('no'); return () => { run.current++ } }, [visible])
+  useEffect(() => { if (visible || auto) play('no'); return () => { run.current++ } }, [visible, auto])
 
   return (
     <div ref={vref}>
